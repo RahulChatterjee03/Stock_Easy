@@ -1,0 +1,40 @@
+/* Medicine Table Styles */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 0.8rem;
+  text-align: center;
+}
+
+table th {
+  background: #0077b6;
+  color: white;
+}
+
+.expired {
+  background: #ffcccc;
+}
+
+.near-expiry {
+  background: #ffe5b4;
+}
+
+button {
+  margin: 0.2rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  background: #0096c7;
+  color: white;
+}
+
+button:hover {
+  background: #023e8a;
+}
+

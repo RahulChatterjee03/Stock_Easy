@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedStore | Smart Medicine Stock Management</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar glass">
+    <div class="logo">💊 MedStore</div>
+    <div class="nav-links">
+      <a href="login.html">Login</a>
+      <a href="register.html">Signup</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1 class="fade-in">Medicine Stock Management System</h1>
+    <p class="subtitle">Secure • Reliable • Easy-to-use platform for smarter pharmacy inventory control</p>
+
+    <div class="options fade-up">
+      <button class="btn admin" onclick="window.location.href='admin-login.html'">👨‍💼 Admin Login</button>
+      <button class="btn user" onclick="redirectToLogin('user')">🧑‍⚕️ User Login</button>
+      <button class="btn signup" onclick="window.location.href='register.html'">📝 User Signup</button>
+      <button class="btn secondary" onclick="window.location.href='admin-register.html'">⚙️ Admin Signup</button>
+    </div>
+  </div>
+
+  <!-- Floating Stats Section -->
+  <section class="stats-section">
+    <div class="stat-card">
+      <h2>500+</h2>
+      <p>Medicines Managed</p>
+    </div>
+    <div class="stat-card">
+      <h2>95%</h2>
+      <p>Accuracy in Stock Updates</p>
+    </div>
+    <div class="stat-card">
+      <h2>24/7</h2>
+      <p>System Availability</p>
+    </div>
+  </section>
+
+
+    <!-- About Section -->
+<section class="info-section">
+  <div class="info-card" onclick="toggleInfo('aboutInfo')">
+    <h2>📘 About MedStore</h2>
+    <p class="click-note">(Click to learn more)</p>
+  </div>
+
+  <div id="aboutInfo" class="info-content">
+    <p>
+      MedStore is a smart medicine stock management system designed to help pharmacies and hospitals
+      maintain real-time inventory with accuracy and efficiency. 
+      Our system ensures automated stock tracking, expiry alerts, and low-stock notifications to 
+      help healthcare institutions save time and minimize losses.
+    </p>
+  </div>
+
+  <div class="info-card" onclick="toggleInfo('founderInfo')">
+    <h2>👥 Meet the Founders</h2>
+    <p class="click-note">(Click to view team)</p>
+  </div>
+
+  <div id="founderInfo" class="info-content founders-grid">
+    <div class="founder-card">
+      <img src="assets/images/rahul.jpg" alt="Rahul Chatterjee" />
+      <h3>Rahul Chatterjee</h3>
+      <p>Frontend & Database</p>
+      <p class="bio">Expert in Java Spring Boot, database integration, and scalable architecture.</p>
+    </div>
+
+    <div class="founder-card">
+      <img src="assets/images/team1.jpg" alt="Priya Sharma" />
+      <h3>Priya Sharma</h3>
+      <p>Server side management </p>
+      <p class="bio">Creates modern responsive UIs with HTML, CSS, and JavaScript.</p>
+    </div>
+
+    <div class="founder-card">
+      <img src="assets/images/team2.jpg" alt="Arjun Patel" />
+      <h3>Arjun Patel</h3>
+      <p>Frontend & server side management</p>
+      <p class="bio">Focuses on SQL optimization and secure data management systems.</p>
+    </div>
+
+        <div class="founder-card">
+      <img src="assets/images/team2.jpg" alt="Arjun Patel" />
+      <h3>Arjun Patel</h3>
+      <p>Marketing</p>
+      <p class="bio">Focuses on SQL optimization and secure data management systems.</p>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 MedStore | Designed with ❤️ for Smarter Pharmacies</p>
+  </footer>
+
+  <script>
+    function redirectToLogin(role) {
+      localStorage.setItem("loginRole", role);
+      window.location.href = "login.html";
+    }
+
+    function toggleInfo(id) {
+    const section = document.getElementById(id);
+    section.classList.toggle('active');
+  }
+
+  
+  </script>
+</body>
+</html>

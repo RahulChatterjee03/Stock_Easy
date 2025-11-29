@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="assets/css/admin-dashboard.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <h2>Admin Dashboard</h2>
+    </div>
+    <div class="nav-right">
+      <a href="user.html" class="nav-link">User Portal</a>
+
+      <!-- Avatar Dropdown -->
+      <div class="dropdown">
+        <button class="avatar-btn" id="avatarBtn">
+          <img src="" alt="Admin Avatar" class="avatar hidden" id="avatarImg">
+          <div class="avatar-fallback" id="avatarFallback">A</div>
+        </button>
+        <div class="dropdown-content">
+          <a href="#" onclick="openSettings()">⚙ Settings</a>
+          <a href="#" onclick="viewAvatar()">👁️ View Profile Picture</a>
+          <a href="#" onclick="logout()">🚪 Logout</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeSettings()">&times;</span>
+      <h2>Admin Settings</h2>
+
+      <!-- Avatar Upload -->
+      <div class="form-group">
+        <label for="avatarUpload">Change Avatar</label>
+        <input type="file" id="avatarUpload" accept="image/*">
+        <button onclick="uploadAvatar()">Upload</button>
+      </div>
+
+      <!-- Admin Name -->
+      <div class="form-group">
+        <label for="adminNameInput">Admin Name</label>
+        <input type="text" id="adminNameInput" placeholder="Enter admin name">
+        <button onclick="saveAdminName()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Avatar Preview Modal -->
+  <div id="avatarModal" class="modal hidden">
+    <div class="modal-content" style="width:300px; text-align:center;">
+      <span class="close" onclick="closeAvatarModal()">&times;</span>
+      <h3>Profile Picture</h3>
+      <img id="avatarPreview" src="" alt="Profile Picture" style="width:100%; border-radius:10px; margin-top:10px;">
+    </div>
+  </div>
+
+  <!-- Dashboard Home -->
+  <div class="dashboard">
+    <div class="card" onclick="openSection('verification')">
+      <h3>Verification Requests</h3>
+      <p id="verificationCount">0 Pending</p>
+    </div>
+
+    <div class="card" onclick="openSection('users')">
+      <h3>Active Users</h3>
+      <p id="activeUsers">0 Active</p>
+    </div>
+
+    <div class="card" onclick="openSection('feedback')">
+      <h3>Help & Feedback</h3>
+      <p id="feedbackCount">0 Messages</p>
+    </div>
+  </div>
+
+  <!-- Sections: Verification / Users / Feedback -->
+  <div id="verification" class="section hidden">
+    <h3>Verification Requests</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>Name</th>
+            <th>Shop</th>
+            <th>Request Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="verificationTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="users" class="section hidden">
+    <h3>Active Users</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>Name</th>
+            <th>Shop</th>
+            <th>Status</th>
+            <th>Last Active</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="usersTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="feedback" class="section hidden">
+    <h3>Help & Feedback</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Message</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="feedbackTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- User Details Modal -->
+  <div id="userDetailsModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeUserDetails()">&times;</span>
+      <h3>User Details</h3>
+      <div id="userDetailsContent"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/admin.js"></script>

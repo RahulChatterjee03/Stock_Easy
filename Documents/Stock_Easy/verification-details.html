@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Verification Details</title>
+  <link rel="stylesheet" href="assets/css/verification-details.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <h2>User Verification</h2>
+    <a href="admin-dashboard.html">⬅ Back to Dashboard</a>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h3>User Verification Details</h3>
+    <div id="userInfo" class="card">
+      <!-- Filled dynamically -->
+    </div>
+
+    <h3>Uploaded Documents</h3>
+    <div class="docs-grid" id="docsGrid">
+      <!-- Uploaded docs will load here -->
+    </div>
+
+    <div class="action-buttons">
+      <button class="approve" onclick="approveUser()">✅ Approve</button>
+      <button class="reject" onclick="rejectUser()">❌ Reject</button>
+    </div>
+  </div>
+
+  <script src="assets/js/verification-details.js"></script>
+</body>
+</html>
+

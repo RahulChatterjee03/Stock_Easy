@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | MedStore</title>
+  <link rel="stylesheet" href="assets/css/login.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar glass">
+    <div class="logo">💊 MedStore</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="login.html" class="active">Login</a>
+      <a href="register.html">Signup</a>
+    </div>
+  </nav>
+
+  <!-- Login Form -->
+  <div class="login-container">
+    <div class="login-card fade-in">
+      <h2 id="login-title">Welcome Back 👋</h2>
+      <p class="subtitle">Login to manage your medicines efficiently</p>
+      
+      <form id="loginForm">
+        <input type="email" id="email" placeholder="Enter your email" required>
+        <input type="password" id="password" placeholder="Enter your password" required>
+        <button type="submit" class="btn">Login</button>
+      </form>
+      
+      <p id="extra-link">Don’t have an account? <a href="register.html">Register here</a></p>
+      <p id="error-message" style="color:red; margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 MedStore | Secure Login Portal</p>
+  </footer>
+
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

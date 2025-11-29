@@ -1,0 +1,903 @@
+/* ===================================================================
+   GLOBAL STYLES
+=================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  display: flex;
+  height: 100vh;
+  background: #f4f9fc;
+  color: #222;
+  overflow: hidden;
+}
+
+/* Smooth transitions for theme or hover changes */
+* {
+  transition: all 0.25s ease-in-out;
+}
+
+/* ===================================================================
+   SIDEBAR
+=================================================================== */
+/* ================================================================
+   SIDEBAR (Fixed Left Navigation)
+================================================================ */
+.sidebar {
+  position: fixed; /* ✅ stays fixed on the left */
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100vh; /* ✅ full viewport height */
+  background: linear-gradient(135deg, #0077b6, #00b4d8);
+  color: white;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000; /* ensure it’s above main content */
+  overflow-y: auto; /* ✅ scroll inside if too long */
+}
+
+.sidebar h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar ul li {
+  padding: 12px 15px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.sidebar ul li:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(5px);
+}
+
+.sidebar ul li.active {
+  background: white;
+  color: #0077b6;
+  font-weight: 600;
+}
+
+/* ===================================================================
+   MAIN CONTENT (Right Side)
+=================================================================== */
+.main-content {
+  margin-left: 240px; /* ✅ creates space for fixed sidebar */
+  padding: 0;
+  background: #ffffff;
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+
+/* ===================================================================
+   MAIN CONTENT
+=================================================================== */
+.main-content {
+  flex: 1;
+  padding: 0;
+  overflow-y: auto;
+  background: #ffffff;
+}
+
+/* ===================================================================
+   TOPBAR / NAVBAR
+=================================================================== */
+.topbar {
+  background: #f8f9fa;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar h2 {
+  font-size: 1.3rem;
+  color: #0077b6;
+  font-weight: 600;
+}
+
+/* Notification Area */
+.notif-area {
+  position: relative;
+}
+
+.notif-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  font-size: 1.2rem;
+  color: #0077b6;
+}
+
+.notif-badge {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background: #e63946;
+  color: #fff;
+  font-size: 0.7rem;
+  border-radius: 50%;
+  padding: 2px 5px;
+}
+
+.notif-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 35px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  min-width: 200px;
+  z-index: 100;
+}
+
+.notif-dropdown li {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #0077b6;
+  font-size: 1.1rem;
+}
+
+/* ===================================================================
+   HERO SECTION
+=================================================================== */
+.hero {
+  background: linear-gradient(135deg, #caf0f8, #90e0ef);
+  padding: 40px 20px;
+  text-align: center;
+  color: #03045e;
+  border-bottom: 1px solid #ddd;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+/* ===================================================================
+   ANALYTICS / DASHBOARD CARDS
+=================================================================== */
+.analytics {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 40px 20px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 15px;
+  width: 250px;
+  padding: 25px 20px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-card i {
+  font-size: 2rem;
+  color: #0077b6;
+  margin-bottom: 10px;
+}
+
+.stat-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+  color: #03045e;
+}
+
+/* ===================================================================
+   SECTION (COMMON STYLING)
+=================================================================== */
+.section {
+  padding: 50px 40px;
+  animation: fadeIn 0.5s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Home Section Styles ===== */
+    .home-hero {
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(135deg, #0077b6, #00b4d8);
+      color: #fff;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+    .home-hero h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .home-hero p {
+      font-size: 1.2rem;
+      font-style: italic;
+    }
+    .stats-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+    .stat-card {
+      background: #fff;
+      color: #222;
+      padding: 20px;
+      border-radius: 10px;
+      width: 200px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .stat-card i {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #0077b6;
+    }
+    .stat-card h3 {
+      margin: 5px 0;
+      font-size: 1.5rem;
+    }
+    .plan-details {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #f1f1f1;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .plan-details h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .plan-details p {
+      margin: 10px 0;
+    }
+
+/* ===================================================================
+   VERIFY BUSINESS SECTION
+=================================================================== */
+/* ================================================================
+   VERIFY SECTION
+================================================================ */
+#verify .card {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  max-width: 900px;
+  margin: 40px auto;
+}
+
+#verify h2 {
+  text-align: center;
+  color: #0077b6;
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+}
+
+#verify .subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 25px;
+  font-size: 1rem;
+}
+
+/* --- Form Grid --- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* --- Input Styles --- */
+.form-grid input[type="text"],
+.form-grid input[type="tel"],
+.form-grid input[type="number"],
+.form-grid input[type="file"] {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.95rem;
+  background-color: #fafafa;
+  transition: all 0.2s ease;
+}
+
+.form-grid input:focus {
+  border-color: #0077b6;
+  box-shadow: 0 0 5px rgba(0, 183, 255, 0.3);
+  background-color: #fff;
+}
+
+/* --- File Upload Fields --- */
+.form-grid label {
+  grid-column: 1 / -1; /* ✅ label spans full width */
+  font-weight: 500;
+  margin-top: 10px;
+  color: #444;
+}
+
+.form-grid input[type="file"] {
+  grid-column: 1 / -1; /* ✅ full width */
+  background: #f0f8ff;
+  padding: 10px;
+  border: 1px dashed #00b4d8;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.form-grid input[type="file"]:hover {
+  background: #e6f7ff;
+  border-color: #0077b6;
+}
+
+/* --- Submit Button --- */
+.btn-submit {
+  grid-column: 1 / -1; /* ✅ full width, centered */
+  background: linear-gradient(135deg, #00b4d8, #0077b6);
+  border: none;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.btn-submit:hover {
+  background: linear-gradient(135deg, #0096c7, #023e8a);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 119, 182, 0.2);
+}
+
+
+
+
+/* ===================================================================
+   ADD MEDICINE SECTION
+=================================================================== */
+/* ===== Add Medicine Section ===== */
+/* ===== Add Medicine Section ===== */
+#addMedicine .card {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+#addMedicine h2 {
+  text-align: center;
+  color: #0077b6;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+#addMedicine .subtitle {
+  text-align: center;
+  color: #555;
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+}
+
+/* Form Grid */
+#addMedicineForm.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Input Groups */
+.input-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group input {
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+/* Placeholder styling */
+.input-group input::placeholder {
+  color: #999;
+  font-weight: 500;
+  opacity: 1;
+  transition: 0.3s ease;
+}
+
+.input-group input:focus::placeholder {
+  color: #0077b6;
+}
+
+/* Focus effect */
+.input-group input:focus {
+  border-color: #0077b6;
+  box-shadow: 0 0 8px rgba(0, 119, 182, 0.25);
+}
+
+/* ===== Date Picker Styling ===== */
+/* ===== Floating Label for Date Fields ===== */
+.date-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.date-group input[type="date"] {
+  padding: 14px 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  outline: none;
+  appearance: none; /* Remove default calendar arrow */
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.date-group label {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 0.95rem;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  background: #ffffff;
+  padding: 0 5px;
+}
+
+/* Move label up when input is focused or has value */
+.date-group input:focus + label,
+.date-group input:not(:placeholder-shown) + label {
+  top: -10px;
+  left: 10px;
+  font-size: 0.8rem;
+  color: #0077b6;
+}
+
+
+/* Submit button */
+.button-container {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, #0077b6, #00b4d8);
+  color: #fff;
+  padding: 12px 30px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+  background: linear-gradient(135deg, #0096c7, #023e8a);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #addMedicineForm.form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+/* ===================================================================
+   MEDICINE STOCK SECTION
+=================================================================== */
+#stock {
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #f8fafc, #e3f2fd);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  max-width: 95%;
+  margin: 60px auto;
+  text-align: center;
+}
+
+#stock h2 {
+  color: #0077b6;
+  font-size: 2rem;
+  margin-bottom: 25px;
+  text-shadow: 0 0 10px rgba(0, 180, 216, 0.3);
+}
+
+#stock table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#stock th,
+#stock td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: center;
+}
+
+#stock th {
+  background: #0077b6;
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+#stock tr:hover {
+  background: rgba(0, 183, 255, 0.08);
+}
+
+/* Row Status Colors */
+#stock tr.safe td {
+  background: rgba(46, 204, 113, 0.08);
+}
+
+#stock tr.near-expiry td {
+  background: rgba(255, 193, 7, 0.1);
+}
+
+#stock tr.expired td {
+  background: rgba(231, 76, 60, 0.1);
+  color: #c0392b;
+  font-weight: 600;
+}
+
+/* Action Buttons */
+.btn-action {
+  border: none;
+  background: #00b4d8;
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-action:hover {
+  background: #0077b6;
+  transform: scale(1.05);
+}
+
+/* ===================================================================
+   SALES SECTION
+=================================================================== */
+#sales {
+  padding: 50px;
+}
+
+#sales h2 {
+  text-align: center;
+  color: #0077b6;
+  margin-bottom: 20px;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.sales-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+#sales select {
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#sales select:hover {
+  border-color: #0077b6;
+}
+
+#totalRevenue {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #0077b6;
+  margin-top: 10px;
+}
+
+#sales table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+#sales th,
+#sales td {
+  padding: 12px 10px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+#sales th {
+  background: #0077b6;
+  color: white;
+  font-weight: 600;
+}
+
+#sales tbody tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+#sales tbody tr:hover {
+  background: #e0f7ff;
+  transition: background 0.3s ease;
+}
+
+
+
+/* ===================================================================
+   BILLING SECTION
+=================================================================== */
+#billing {
+  padding: 50px;
+  background: #f5f7fa;
+}
+
+#billing .card {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  max-width: 500px;
+  margin: auto;
+}
+
+#billing h2 {
+  text-align: center;
+  color: #0077b6;
+  margin-bottom: 10px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+#billing .subtitle {
+  grid-column: span 1; /* full width in the grid */
+  background: #fff3cd; /* light warning background */
+  color: #856404; /* dark yellow text */
+  border-left: 4px solid #ffc107; /* attention bar */
+  padding: 10px 15px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.form-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-vertical .input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-vertical label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #0077b6;
+}
+
+.form-vertical input,
+.form-vertical select {
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 14px;
+  background: #fafafa;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-vertical input:focus,
+.form-vertical select:focus {
+  border-color: #0077b6;
+  box-shadow: 0 0 8px rgba(0, 119, 182, 0.2);
+  outline: none;
+  background: #fff;
+}
+
+.form-vertical select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='5'%3E%3Cpath fill='%23999' d='M0 0l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 10px 5px;
+}
+
+#billing button.btn-submit {
+  width: 50%; /* Full width */
+  padding: 14px 0;
+  background: #0077b6;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0, 119, 182, 0.3);
+}
+
+#billing button.btn-submit:hover {
+  background: #0096c7;
+  box-shadow: 0 6px 20px rgba(0, 150, 199, 0.4);
+}
+
+
+
+
+
+
+.medicine-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.medicine-item .input-group {
+  flex: 1;
+  min-width: 180px;
+}
+.btn-remove {
+  background: #ff4d4d;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-remove:hover {
+  background: #cc0000;
+}
+.btn-secondary {
+  background: #00b4d8;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.btn-secondary:hover {
+  background: #0077b6;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===================================================================
+   RESPONSIVENESS
+=================================================================== */
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .sidebar ul {
+    display: flex;
+    gap: 10px;
+  }
+
+  .analytics {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #stock table {
+    font-size: 0.8rem;
+  }
+}

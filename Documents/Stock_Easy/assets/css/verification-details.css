@@ -1,0 +1,83 @@
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ff8c00;
+  padding: 12px 20px;
+  color: white;
+}
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+}
+h3 {
+  margin-top: 25px;
+  color: #333;
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+/* Document Grid */
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 15px;
+}
+.doc-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 6px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.doc-card img {
+  max-width: 100%;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+.doc-card h4 {
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+/* Buttons */
+.action-buttons {
+  margin-top: 25px;
+  text-align: center;
+}
+.action-buttons button {
+  padding: 12px 20px;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 16px;
+  margin: 0 10px;
+}
+.approve {
+  background: #28a745;
+  color: white;
+}
+.reject {
+  background: #dc3545;
+  color: white;
+}
+.approve:hover { background: #218838; }
+.reject:hover { background: #c82333; }

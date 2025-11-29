@@ -1,0 +1,135 @@
+/* ===== Global Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #283E51, #485563);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #333;
+}
+
+/* ===== Login Card ===== */
+.login-container {
+  background: #ffffff;
+  padding: 40px 35px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  width: 360px;
+  position: relative;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.login-container h2 {
+  text-align: center;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 25px;
+}
+
+/* ===== Form Group ===== */
+.form-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+  background: transparent;
+  transition: border 0.2s ease;
+}
+
+.form-group input:focus {
+  border-color: #0077b6;
+}
+
+.form-group label {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  color: #666;
+  background: #fff;
+  padding: 0 4px;
+  font-size: 14px;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+  top: -8px;
+  left: 10px;
+  font-size: 12px;
+  color: #0077b6;
+  font-weight: 500;
+}
+
+/* ===== Buttons ===== */
+button[type="submit"] {
+  width: 100%;
+  background: linear-gradient(135deg, #0077b6, #00b4d8);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 123, 182, 0.3);
+}
+
+/* ===== Back Button ===== */
+.back-btn {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: none;
+  border: none;
+  color: #0077b6;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.back-btn:hover {
+  color: #023e8a;
+  text-decoration: underline;
+}
+
+/* ===== Error Message ===== */
+.error {
+  color: #d9534f;
+  font-size: 14px;
+  text-align: center;
+  margin-top: 10px;
+  min-height: 18px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 400px) {
+  .login-container {
+    width: 90%;
+    padding: 30px 25px;
+  }
+}
